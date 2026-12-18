@@ -178,8 +178,12 @@ Flight::route('POST /annuler/@id', function (string $id) {
     }
     $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
 
-    $stmt = $pdo->prepare("UPDATE reservations SET statut = 'annulee' WHERE id = :id");
-    $stmt->execute([':id' => $id]);
+    $stmt = $pdo->prepare(
+        "UPDATE reservations
+        SET statut = 'annulee', date_annulation = :jour, remboursement = :remb
+        WHERE id = :id"
+    );
+    $stmt->execute([':jour' => $dateJour, ':remb' => $remboursement, ':id' => $id]);
 
     afficherAccueil("Annulation n° $id : remboursement de $remboursement Ar ($pourcentage %).", 'succes', [], $dateJour);
 });

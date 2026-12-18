@@ -20,6 +20,8 @@ Une ligne par tâche (ou par correction importante).
 | 18/12/2026 | R3: Délai de préparation                                 | ccc9ec8        | N1-15, N1-16, N1-17                                           | solo : relecture personnelle             |
 | 18/12/2026 | R4:Disponibilité                                         | d9e4d24        | N1-18, N1-19, N1-20, N1-21, N1-22, N1-23, N1-24               | solo : relecture personnelle             |
 | 18/12/2026 | T5 : calcul du montant R5, R6, R7                        | 0f0fd11        | N2-01,N2-02,N2-03,N2-04,N2-05,N2-06,N2-07,N2-08N2-09          | solo : relecture personnelle             |
+| 18/12/2026 | T6 : annulation et remboursement R8                      | 0ee478e        | N2-10,N2-11,N2-12,N2-13,N2-14,N2-15,N2-16,N2-17,N2-18,N2-19   | solo : relecture personnelle             |
+|            |                                                          |                |                                                               |                                          |
 
 ## Difficultés rencontrées
 
