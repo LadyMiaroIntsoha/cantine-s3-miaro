@@ -77,6 +77,12 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($debut))->format('%r%a');
+    if ($ecart < 2) {
+        afficherAccueil('R3 : le premier jour doit tomber au moins 2 jours après la date du jour.', 'erreur', $donnees, $dateJour);
+        return;
+    }
+
     $stmt = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)

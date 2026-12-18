@@ -12,11 +12,11 @@
 
 Une ligne par tâche (ou par correction importante).
 
-| Date       | Tâche                                                    | Hash du commit | Jeux d'essai vérifiés (numéros)                  | Relecture croisée (qui a relu, remarque) |
-| ---------- | -------------------------------------------------------- | -------------- | ------------------------------------------------ | ---------------------------------------- |
-| 18/12/2026 | T1 : route POST /reserver, enregistrement avec montant 0 | ef0e620        | aucun pour l'instant (R1 à R4 pas encore codées) | solo : relecture personnelle             |
-| 18/12/2026 | R1: Saisies correctes                                    | 894c144        | N1-01 à N1-09                                    | solo : relecture personnelle             |
-|            |                                                          |                |                                                  |                                          |
+| Date       | Tâche                                                    | Hash du commit | Jeux d'essai vérifiés (numéros)                               | Relecture croisée (qui a relu, remarque) |
+| ---------- | -------------------------------------------------------- | -------------- | ------------------------------------------------------------- | ---------------------------------------- |
+| 18/12/2026 | T1 : route POST /reserver, enregistrement avec montant 0 | ef0e620        | aucun pour l'instant (R1 à R4 pas encore codées)              | solo : relecture personnelle             |
+| 18/12/2026 | R1: Saisies correctes                                    | 894c144        | N1-01, N1-02, N1-03, N1-04, N1-05, N1-06, N1-07, N1-08, N1-09 | solo : relecture personnelle             |
+| 18/12/2026 | R2: Dates correctes                                      | d6fbbf4        | N1-10, N1-11, N1-12, N1-13, N1-14                             | solo : relecture personnelle             |
 
 ## Difficultés rencontrées
 
