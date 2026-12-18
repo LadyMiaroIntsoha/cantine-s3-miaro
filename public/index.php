@@ -28,6 +28,16 @@ function dateValide(string $texte): bool
     return $d !== false && $d->format('Y-m-d') === $texte;
 }
 
+function couvertsReserves(PDO $pdo, string $jour): int
+{
+    $stmt = $pdo->prepare(
+        "SELECT COALESCE(SUM(couverts), 0) FROM reservations
+         WHERE statut = 'confirmee' AND date_debut <= :jour AND date_fin >= :jour"
+    );
+    $stmt->execute([':jour' => $jour]);
+    return (int) $stmt->fetchColumn();
+}
+
 // Page d'accueil : formulaire de réservation et liste des réservations.
 Flight::route('GET /', function () {
     afficherAccueil();
@@ -81,6 +91,17 @@ Flight::route('POST /reserver', function () {
     if ($ecart < 2) {
         afficherAccueil('R3 : le premier jour doit tomber au moins 2 jours après la date du jour.', 'erreur', $donnees, $dateJour);
         return;
+    }
+
+    $jour = new DateTime($debut);
+    for ($i = 0; $i < $jours; $i++) {
+        $texte = $jour->format('Y-m-d');
+        $deja = couvertsReserves($pdo, $texte);
+        if ($deja + (int) $couverts > 120) {
+            afficherAccueil("R4 : le $texte, $deja couverts sont déjà réservés, avec $couverts de plus on dépasse 120.", 'erreur', $donnees, $dateJour);
+            return;
+        }
+        $jour->modify('+1 day');
     }
 
     $stmt = $pdo->prepare(
