@@ -140,4 +140,48 @@ Flight::route('POST /reserver', function () {
     afficherAccueil('Réservation n° ' . $pdo->lastInsertId() . ' enregistrée : montant ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $dateJour);
 });
 
+Flight::route('POST /annuler/@id', function (string $id) {
+    $donnees = Flight::request()->data->getData();
+    $dateJour = trim($donnees['date_jour'] ?? '2026-03-02');
+
+    $pdo = Database::connexion();
+    $stmt = $pdo->prepare('SELECT * FROM reservations WHERE id = :id');
+    $stmt->execute([':id' => $id]);
+    $reservation = $stmt->fetch();   // false si aucune ligne ne correspond
+
+    if ($reservation === false) {
+        afficherAccueil("R8 : la réservation n° $id n'existe pas.", 'erreur', [], $dateJour);
+        return;
+    }
+    if ($reservation['statut'] === 'annulee') {
+        afficherAccueil("R8 : la réservation n° $id est déjà annulée.", 'erreur', [], $dateJour);
+        return;
+    }
+
+        if (!dateValide($dateJour)) {
+        afficherAccueil('R8 : la date du jour doit être une vraie date au format AAAA-MM-JJ.', 'erreur', [], $dateJour);
+        return;
+    }
+
+    $ecart = (int) (new DateTime($dateJour))->diff(new DateTime($reservation['date_debut']))->format('%r%a');
+    if ($ecart < 0) {
+        afficherAccueil("R8 : la réservation n° $id a déjà commencé, elle ne peut plus être annulée.", 'erreur', [], $dateJour);
+        return;
+    }
+
+    if ($ecart >= 7) {
+        $pourcentage = 100;
+    } elseif ($ecart >= 3) {
+        $pourcentage = 50;
+    } else {
+        $pourcentage = 0;
+    }
+    $remboursement = intdiv((int) $reservation['montant'] * $pourcentage, 100);
+
+    $stmt = $pdo->prepare("UPDATE reservations SET statut = 'annulee' WHERE id = :id");
+    $stmt->execute([':id' => $id]);
+
+    afficherAccueil("Annulation n° $id : remboursement de $remboursement Ar ($pourcentage %).", 'succes', [], $dateJour);
+});
+
 Flight::start();
