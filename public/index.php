@@ -38,6 +38,22 @@ function couvertsReserves(PDO $pdo, string $jour): int
     return (int) $stmt->fetchColumn();
 }
 
+function calculerMontant(int $prixCouvert, int $couverts, int $jours, int $ecart): int
+{
+    $repas = $couverts * $jours;
+    $montant = $repas * $prixCouvert;                  // prix de base
+
+    if ($ecart >= 2 && $ecart <= 4) {                  // préparation express
+        $montant += intdiv($montant * 10, 100);
+    }
+
+    if ($repas >= 100) {                               // remise grand groupe
+        $montant -= intdiv($montant * 10, 100);
+    }
+
+    return intdiv($montant + 99, 100) * 100;           // arrondi à la centaine supérieure
+}
+
 // Page d'accueil : formulaire de réservation et liste des réservations.
 Flight::route('GET /', function () {
     afficherAccueil();
@@ -104,10 +120,12 @@ Flight::route('POST /reserver', function () {
         $jour->modify('+1 day');
     }
 
+    $montant = calculerMontant((int) $prixCouvert, (int) $couverts, $jours, $ecart);
+
     $stmt = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-         VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :jour)"
+         VALUES (:client, :menu, :couverts, :debut, :fin, :montant, 'confirmee', :jour)"
     );
     $stmt->execute([
         ':client'   => $client,
@@ -115,10 +133,11 @@ Flight::route('POST /reserver', function () {
         ':couverts' => (int) $couverts,
         ':debut'    => $debut,
         ':fin'      => $fin,
+        ':montant'  => $montant,
         ':jour'     => $dateJour,
     ]);
 
-    afficherAccueil('Réservation n° ' . $pdo->lastInsertId() . ' enregistrée.', 'succes', [], $dateJour);
+    afficherAccueil('Réservation n° ' . $pdo->lastInsertId() . ' enregistrée : montant ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $dateJour);
 });
 
 Flight::start();
