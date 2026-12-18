@@ -38,6 +38,21 @@ function couvertsReserves(PDO $pdo, string $jour): int
     return (int) $stmt->fetchColumn();
 }
 
+function clientChevauche(PDO $pdo, string $client, string $debut, string $fin): bool
+{
+    $stmt = $pdo->prepare(
+        "SELECT client FROM reservations
+         WHERE statut = 'confirmee' AND date_debut <= :fin AND date_fin >= :debut"
+    );
+    $stmt->execute([':debut' => $debut, ':fin' => $fin]);
+    foreach ($stmt->fetchAll(PDO::FETCH_COLUMN) as $autre) {
+        if (mb_strtolower(trim($autre)) === mb_strtolower($client)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function calculerMontant(int $prixCouvert, int $couverts, int $jours, int $ecart): int
 {
     $repas = $couverts * $jours;
@@ -118,6 +133,11 @@ Flight::route('POST /reserver', function () {
             return;
         }
         $jour->modify('+1 day');
+    }
+
+    if (clientChevauche($pdo, $client, $debut, $fin)) {
+        afficherAccueil('B1 : ce client a déjà une réservation confirmée qui chevauche cette période.', 'erreur', $donnees, $dateJour);
+        return;
     }
 
     $montant = calculerMontant((int) $prixCouvert, (int) $couverts, $jours, $ecart);
