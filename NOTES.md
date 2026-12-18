@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, `0.1 + 0.2 == 0.3` donne `false`, car `0.1 + 0.2` vaut `0.30000000000000004`. Les nombres à virgule sont stockés en binaire de façon approchée, et les petites erreurs s'accumulent dans les calculs. Pour de l'argent, ce n'est pas acceptable. Avec des Ariary entiers et `intdiv`, les calculs sont exacts : 10 % de 30 000 donne toujours 3 000, et l'arrondi à la centaine ne dépend d'aucune approximation.
+2. Avec une suppression, on perdrait d'abord la trace de la réservation : qui l'avait faite, pour quelles dates et quel menu, ce qui est utile en cas de litige. On perdrait aussi le montant d'origine, la date d'annulation et le remboursement versé. Par exemple, après l'annulation de la n° 1, la ligne reste avec son montant de 648 000 Ar et son remboursement de 648 000 Ar. Sans cette ligne, Mme Hanta ne pourrait plus justifier ce qu'elle a remboursé.
+3. Si le code lisait l'horloge du serveur, les résultats changeraient chaque jour : un test réussi aujourd'hui échouerait demain. Avec une date fournie, les tests sont reproductibles : N2-09 donne toujours 467 800 Ar. On peut aussi simuler d'autres jours sans attendre, comme pour N2-14 où j'ai utilisé le 2026-03-06 pour tester une annulation à 5 jours.
