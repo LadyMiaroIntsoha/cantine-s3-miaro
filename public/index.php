@@ -22,6 +22,12 @@ function afficherAccueil(?string $message = null, string $type = 'succes', array
     ]);
 }
 
+function dateValide(string $texte): bool
+{
+    $d = DateTime::createFromFormat('!Y-m-d', $texte);
+    return $d !== false && $d->format('Y-m-d') === $texte;
+}
+
 // Page d'accueil : formulaire de réservation et liste des réservations.
 Flight::route('GET /', function () {
     afficherAccueil();
@@ -29,7 +35,7 @@ Flight::route('GET /', function () {
 
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();
-    $dateJour = $donnees['date_jour'] ?? '2026-03-02';
+    $dateJour = trim($donnees['date_jour'] ?? '2026-03-02');
 
     $client = trim($donnees['client'] ?? '');
     if (mb_strlen($client) < 1 || mb_strlen($client) > 40) {
@@ -52,6 +58,25 @@ Flight::route('POST /reserver', function () {
         afficherAccueil("R1 : ce menu n'existe pas.", 'erreur', $donnees, $dateJour);
         return;
     }
+
+    $debut = trim($donnees['date_debut'] ?? '');
+    $fin = trim($donnees['date_fin'] ?? '');
+    if (!dateValide($dateJour) || !dateValide($debut) || !dateValide($fin)) {
+        afficherAccueil('R2 : les dates doivent être de vraies dates au format AAAA-MM-JJ.', 'erreur', $donnees, $dateJour);
+        return;
+    }
+
+    if ($fin < $debut) {
+        afficherAccueil('R2 : la date de fin ne peut pas être avant la date de début.', 'erreur', $donnees, $dateJour);
+        return;
+    }
+
+    $jours = (new DateTime($debut))->diff(new DateTime($fin))->days + 1;
+    if ($jours > 5) {
+        afficherAccueil("R2 : la durée est de $jours jours, le maximum est 5.", 'erreur', $donnees, $dateJour);
+        return;
+    }
+
     $stmt = $pdo->prepare(
         "INSERT INTO reservations
             (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
@@ -61,8 +86,8 @@ Flight::route('POST /reserver', function () {
         ':client'   => $client,
         ':menu'     => $donnees['menu'] ?? '',
         ':couverts' => (int) $couverts,
-        ':debut'    => $donnees['date_debut'] ?? '',
-        ':fin'      => $donnees['date_fin'] ?? '',
+        ':debut'    => $debut,
+        ':fin'      => $fin,
         ':jour'     => $dateJour,
     ]);
 

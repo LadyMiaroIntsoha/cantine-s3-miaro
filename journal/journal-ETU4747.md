@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date       | Tâche                                                    | Hash du commit | Jeux d'essai vérifiés (numéros)                  | Relecture croisée (qui a relu, remarque) |
 | ---------- | -------------------------------------------------------- | -------------- | ------------------------------------------------ | ---------------------------------------- |
 | 18/12/2026 | T1 : route POST /reserver, enregistrement avec montant 0 | ef0e620        | aucun pour l'instant (R1 à R4 pas encore codées) | solo : relecture personnelle             |
-|            |                                                          |                |                                                  |                                          |
+| 18/12/2026 | R1: Saisies correctes                                    | 894c144        | N1-01 à N1-09                                    | solo : relecture personnelle             |
 |            |                                                          |                |                                                  |                                          |
 
 ## Difficultés rencontrées
