@@ -2,12 +2,12 @@
 
 ## Le binôme
 
-| | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
-|---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+|            | Nom et prénom                       | Numéro d'étudiant | Identifiant GitHub ou GitLab |
+| ---------- | ----------------------------------- | ----------------- | ---------------------------- |
+| Étudiant A | RANDRIAMANIVO Andriamanivo Miarosoa | ETU004747         | LadyMiaroIntsoha             |
+| Étudiant B |                                     | ETU               |                              |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/LadyMiaroIntsoha/cantine-s3-miaro
 
 ---
 
@@ -88,8 +88,8 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
+1. Un contrôle du navigateur (champ « nombre », champ « date ») s'exécute chez l'utilisateur, donc il peut être contourné : on désactive le JavaScript, on modifie la page avec les outils du navigateur, ou on envoie la requête avec un autre outil que le navigateur (`curl`, par exemple). Le serveur reçoit alors n'importe quoi. Seul le code PHP, qui tourne sur le serveur, ne peut pas être contourné : c'est lui qui doit protéger la base. Les contrôles du navigateur servent seulement à aider l'utilisateur.
+2. Quand une saisie viole plusieurs règles à la fois, il faut savoir lequel des messages s'affiche. L'énoncé impose R1, R2, R3, R4, puis le premier refus s'affiche seul. L'ordre a aussi une raison technique : R4 compte les couverts jour par jour, ce qui suppose des dates valides et un nombre de couverts correct. Contrôler R4 avant R1 et R2 reviendrait à chercher en base le « 2026-02-30 » ou « abc » couverts.
 3. 
 
 ### Niveau 2
